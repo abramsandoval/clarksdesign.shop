@@ -1,186 +1,272 @@
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Clark's Design | Custom Woodworking & Cabinets</title>
+<title>Clark's Design | Custom Woodworking</title>
 
 <style>
 :root {
-  --green: #254b38;
-  --pine: #183528;
-  --light-green: #dce6d9;
-  --cream: #f5f1e7;
-  --wood: #a77b50;
-  --text: #253329;
-  --card: #ffffff;
+  --forest: #1b3326;
+  --pine: #294535;
+  --moss: #687653;
+  --sage: #a4a88a;
+  --oak: #a98255;
+  --walnut: #60452f;
+  --cream: #e8e0d0;
+  --paper: #f2eee3;
+  --ink: #302f27;
+  --muted: #706d5e;
+  --card: #fbf8ef;
 }
 
 [data-theme="dark"] {
-  --green: #789b7c;
-  --pine: #101d16;
-  --light-green: #293e30;
-  --cream: #17251c;
-  --wood: #c39a6b;
-  --text: #f2eee3;
-  --card: #223329;
+  --forest: #101e16;
+  --pine: #1c3023;
+  --moss: #9aa581;
+  --sage: #77846b;
+  --oak: #bd9565;
+  --walnut: #8a6545;
+  --cream: #25291f;
+  --paper: #171e17;
+  --ink: #eee7d8;
+  --muted: #bcb6a5;
+  --card: #222b22;
 }
 
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+}
+
+html {
   scroll-behavior: smooth;
 }
 
 body {
+  background: var(--paper);
+  color: var(--ink);
   font-family: Georgia, serif;
-  background: var(--cream);
-  color: var(--text);
-  transition: 0.3s;
-  line-height: 1.6;
+  line-height: 1.7;
+  transition: .3s;
 }
 
+/* HEADER */
+
 header {
-  background: var(--pine);
-  color: #f5f1e7;
-  padding: 22px 8%;
+  background: var(--forest);
+  color: var(--cream);
+  padding: 22px 7%;
   display: flex;
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  gap: 15px;
+  gap: 20px;
+  border-bottom: 4px solid var(--oak);
 }
 
 .logo h1 {
-  font-size: 25px;
-  letter-spacing: 2px;
+  font-size: 29px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
 }
 
 .logo p {
+  color: var(--sage);
   font-size: 11px;
   letter-spacing: 3px;
-  color: #c4d0bd;
   text-transform: uppercase;
 }
 
 nav {
   display: flex;
   align-items: center;
-  gap: 23px;
+  gap: 22px;
   flex-wrap: wrap;
 }
 
 nav a {
-  color: #f5f1e7;
+  color: var(--cream);
   text-decoration: none;
-  font-size: 15px;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
 }
 
 nav a:hover {
-  color: #b5c9a9;
+  color: var(--oak);
 }
 
 .theme-button {
-  background: var(--wood);
+  background: var(--oak);
   color: white;
   border: none;
-  padding: 9px 15px;
-  border-radius: 5px;
+  padding: 10px 15px;
   cursor: pointer;
 }
 
+/* HERO */
+
 .hero {
-  min-height: 570px;
+  min-height: 650px;
   background:
-  linear-gradient(rgba(15,35,24,.72),
-  rgba(15,35,24,.75)),
-  url("https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea")
-  center/cover;
+    linear-gradient(
+      rgba(15,28,19,.85),
+      rgba(24,43,29,.65)
+    ),
+    url("images/eddies-workbench.webp")
+    center/cover;
   display: flex;
   align-items: center;
-  justify-content: center;
-  text-align: center;
+  padding: 80px 9%;
   color: white;
-  padding: 50px 20px;
 }
 
 .hero-content {
-  max-width: 800px;
+  max-width: 850px;
+  border-left: 5px solid var(--oak);
+  padding-left: 35px;
 }
 
-.hero h2 {
-  font-size: clamp(38px, 6vw, 65px);
-  line-height: 1.15;
+.eyebrow {
+  color: #d6b27e;
+  font-size: 12px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
   margin-bottom: 20px;
 }
 
+.hero h2 {
+  font-size: clamp(45px, 7vw, 82px);
+  line-height: 1.05;
+  margin-bottom: 25px;
+  text-transform: uppercase;
+}
+
 .hero p {
-  font-size: 19px;
+  font-size: 20px;
   margin-bottom: 30px;
+  max-width: 600px;
 }
 
 .button {
   display: inline-block;
-  background: var(--wood);
+  background: var(--oak);
   color: white;
-  padding: 13px 27px;
+  padding: 14px 25px;
   text-decoration: none;
-  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 12px;
   margin: 5px;
   transition: .3s;
 }
 
 .button:hover {
-  background: var(--green);
+  background: var(--pine);
   transform: translateY(-3px);
 }
 
+/* RUSTIC WOOD DIVIDER */
+
+.wood-divider {
+  height: 20px;
+  background: var(--walnut);
+  clip-path: polygon(
+    0 30%, 10% 45%, 20% 20%,
+    30% 48%, 40% 25%, 50% 50%,
+    60% 20%, 70% 45%, 80% 20%,
+    90% 45%, 100% 25%,
+    100% 100%, 0 100%
+  );
+}
+
+/* SECTIONS */
+
 section {
-  padding: 80px 8%;
+  padding: 85px 8%;
 }
 
 .section-heading {
   text-align: center;
-  margin-bottom: 45px;
+  margin-bottom: 50px;
+}
+
+.section-heading span {
+  color: var(--walnut);
+  font-size: 12px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
 }
 
 .section-heading h2 {
-  font-size: 36px;
-  color: var(--green);
-  margin-bottom: 10px;
+  color: var(--pine);
+  font-size: clamp(32px, 4vw, 46px);
+  text-transform: uppercase;
+}
+
+[data-theme="dark"] .section-heading h2 {
+  color: var(--moss);
 }
 
 .section-heading p {
+  color: var(--muted);
   max-width: 650px;
-  margin: auto;
+  margin: 15px auto;
 }
+
+/* ABOUT */
 
 .about {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 45px;
+  gap: 50px;
   align-items: center;
 }
 
 .about img {
   width: 100%;
-  height: 400px;
+  height: 440px;
   object-fit: cover;
-  border-radius: 7px;
+  border: 9px solid var(--card);
+  outline: 2px solid var(--oak);
 }
 
 .about h2 {
-  font-size: 35px;
-  color: var(--green);
+  font-size: 38px;
+  color: var(--pine);
+  line-height: 1.2;
   margin-bottom: 20px;
 }
 
+[data-theme="dark"] .about h2 {
+  color: var(--moss);
+}
+
+.about p {
+  color: var(--muted);
+  margin-bottom: 18px;
+}
+
+/* SERVICES */
+
 .services {
-  background: var(--light-green);
+  background: var(--forest);
+  color: var(--cream);
+}
+
+.services .section-heading h2 {
+  color: var(--cream);
+}
+
+.services .section-heading span {
+  color: var(--oak);
+}
+
+.services .section-heading p {
+  color: #d0c9b9;
 }
 
 .service-grid {
@@ -190,17 +276,25 @@ section {
 }
 
 .service-card {
-  background: var(--card);
+  background: var(--pine);
+  border: 1px solid var(--moss);
+  border-bottom: 5px solid var(--oak);
   padding: 35px 25px;
-  border-radius: 7px;
-  text-align: center;
-  border-bottom: 4px solid var(--wood);
+  transition: .3s;
+}
+
+.service-card:hover {
+  transform: translateY(-6px);
 }
 
 .service-card h3 {
-  color: var(--green);
-  margin-bottom: 12px;
-  font-size: 22px;
+  color: var(--oak);
+  font-size: 23px;
+  margin-bottom: 15px;
+}
+
+.service-card p {
+  color: var(--cream);
 }
 
 .service-icon {
@@ -210,78 +304,120 @@ section {
 
 /* PORTFOLIO */
 
-.portfolio-grid {
+.portfolio {
+  background: var(--cream);
+}
+
+.gallery {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
+  gap: 22px;
 }
 
-.portfolio-item {
-  position: relative;
+.project {
+  background: var(--card);
+  padding: 9px;
+  border: 1px solid var(--oak);
+  box-shadow: 0 12px 30px rgba(0,0,0,.12);
   overflow: hidden;
-  border-radius: 7px;
-  background: var(--pine);
-  min-height: 260px;
 }
 
-.portfolio-item img {
+.project img {
   width: 100%;
-  height: 280px;
+  height: 290px;
   object-fit: cover;
   display: block;
   transition: .4s;
 }
 
-.portfolio-item:hover img {
-  transform: scale(1.06);
+.project:hover img {
+  transform: scale(1.04);
 }
 
-.portfolio-caption {
-  position: absolute;
-  bottom: 0;
-  width: 100%;
-  padding: 25px 15px 15px;
-  color: white;
-  background: linear-gradient(transparent, rgba(0,0,0,.85));
+.project h3 {
+  color: var(--pine);
+  padding: 12px 8px 0;
+  font-size: 21px;
 }
 
-.portfolio-caption h3 {
-  font-size: 20px;
+[data-theme="dark"] .project h3 {
+  color: var(--moss);
+}
+
+.project p {
+  color: var(--muted);
+  padding: 0 8px 10px;
+  font-size: 13px;
+}
+
+.gallery-note {
+  text-align: center;
+  color: var(--muted);
+  margin-top: 25px;
+  font-size: 13px;
+}
+
+/* FEATURE STATEMENT */
+
+.statement {
+  background:
+    linear-gradient(
+      rgba(19,35,24,.90),
+      rgba(19,35,24,.90)
+    ),
+    url("images/eddies-workbench.webp")
+    center/cover;
+  text-align: center;
+  color: var(--cream);
+  padding: 100px 10%;
+}
+
+.statement h2 {
+  font-size: clamp(32px, 5vw, 55px);
+  color: var(--oak);
+  text-transform: uppercase;
+}
+
+.statement p {
+  font-size: 19px;
+  max-width: 750px;
+  margin: 20px auto;
 }
 
 /* CONTACT */
 
 .contact {
-  background: var(--pine);
-  color: #f5f1e7;
+  background: var(--forest);
+  color: var(--cream);
   text-align: center;
+  border-top: 5px solid var(--oak);
 }
 
 .contact h2 {
-  font-size: 38px;
-  margin-bottom: 15px;
+  color: var(--cream);
+  font-size: 40px;
+  text-transform: uppercase;
 }
 
 .contact p {
-  margin: 10px 0;
+  margin: 12px;
 }
 
-.contact a {
-  color: #d2b58d;
+.contact a:not(.button) {
+  color: var(--oak);
   text-decoration: none;
-}
-
-.contact .button {
-  color: white;
+  font-size: 25px;
 }
 
 footer {
-  background: #101d16;
-  color: #c9d2c5;
+  background: #090f0b;
+  color: #c8c1b2;
   text-align: center;
-  padding: 25px;
-  font-size: 14px;
+  padding: 30px;
+  font-size: 13px;
 }
+
+/* MOBILE RESPONSIVE */
 
 @media(max-width: 850px) {
   .about {
@@ -289,12 +425,13 @@ footer {
   }
 
   .service-grid,
-  .portfolio-grid {
+  .gallery {
     grid-template-columns: repeat(2, 1fr);
   }
 
   header {
     justify-content: center;
+    text-align: center;
   }
 
   nav {
@@ -304,26 +441,37 @@ footer {
 
 @media(max-width: 550px) {
   .service-grid,
-  .portfolio-grid {
+  .gallery {
     grid-template-columns: 1fr;
   }
 
   section {
-    padding: 55px 6%;
+    padding: 60px 6%;
+  }
+
+  .hero {
+    min-height: 540px;
+    padding: 50px 7%;
+  }
+
+  .hero-content {
+    padding-left: 20px;
   }
 
   nav {
-    gap: 13px;
+    gap: 12px;
   }
 }
+
 </style>
 </head>
 
 <body>
 
 <header>
+
   <div class="logo">
-    <h1>CLARK'S DESIGN</h1>
+    <h1>Clark's Design</h1>
     <p>Woodworking & Cabinet Making</p>
   </div>
 
@@ -338,17 +486,24 @@ footer {
       ☀ / ☾
     </button>
   </nav>
+
 </header>
 
 <!-- HERO -->
 
 <section class="hero" id="home">
+
   <div class="hero-content">
-    <h2>Craftsmanship Built to Last.</h2>
+
+    <div class="eyebrow">
+      Dacusville, South Carolina
+    </div>
+
+    <h2>Honest Wood.<br>Handmade Work.</h2>
 
     <p>
-      Custom Cabinets. Quality Woodworking.
-      Timeless Design.
+      Custom cabinetry and traditional woodworking,
+      built with care, character, and craftsmanship.
     </p>
 
     <a href="#portfolio" class="button">
@@ -356,48 +511,57 @@ footer {
     </a>
 
     <a href="#contact" class="button">
-      Get In Touch
+      Contact Eddie
     </a>
+
   </div>
+
 </section>
+
+<div class="wood-divider"></div>
 
 <!-- ABOUT -->
 
 <section id="about">
+
   <div class="about">
 
     <img
-      src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c"
-      alt="Beautiful custom wood cabinetry"
-    >
+      src="images/eddies-workbench.webp"
+      alt="Handcrafted wooden workbench">
 
     <div>
-      <h2>Built with Purpose. Crafted with Pride.</h2>
+
+      <div class="eyebrow">The Craft Behind the Wood</div>
+
+      <h2>Built by Hand. Built to Last.</h2>
 
       <p>
-        Welcome to Clark's Design Woodworking & Cabinet Making,
-        home of Eddie Clark's Custom Cabinets.
+        Welcome to Clark's Design Woodworking &
+        Cabinet Making, home of Eddie Clark's
+        Custom Cabinets.
       </p>
-
-      <br>
 
       <p>
-        We believe quality craftsmanship makes all the
-        difference. Our passion is creating beautiful,
-        functional woodworking and custom cabinetry
-        designed to bring your vision to life.
+        We appreciate the natural character of wood.
+        Every grain, knot, and unique detail tells
+        its own story.
       </p>
-
-      <br>
 
       <p>
-        From custom cabinets to unique woodworking projects,
-        our goal is to deliver quality workmanship and
-        attention to detail in every project.
+        From custom cabinets to distinctive
+        woodworking projects, our goal is to deliver
+        solid workmanship and attention to detail.
       </p>
+
+      <a href="#contact" class="button">
+        Discuss Your Project
+      </a>
+
     </div>
 
   </div>
+
 </section>
 
 <!-- SERVICES -->
@@ -405,10 +569,11 @@ footer {
 <section class="services" id="services">
 
   <div class="section-heading">
-    <h2>What We Do</h2>
+    <span>What We Create</span>
+    <h2>Our Craftsmanship</h2>
     <p>
-      Custom woodworking and cabinetry designed
-      around your vision.
+      Custom woodworking made with character,
+      quality, and attention to detail.
     </p>
   </div>
 
@@ -418,17 +583,17 @@ footer {
       <div class="service-icon">🪵</div>
       <h3>Custom Cabinets</h3>
       <p>
-        Beautiful custom cabinets designed
-        for your home and lifestyle.
+        Custom cabinetry designed to complement
+        your home and individual style.
       </p>
     </div>
 
     <div class="service-card">
-      <div class="service-icon">🛠️</div>
-      <h3>Custom Woodworking</h3>
+      <div class="service-icon">🪚</div>
+      <h3>Handcrafted Woodwork</h3>
       <p>
-        Unique woodworking projects built
-        with care and attention to detail.
+        Workbenches, furniture, and unique
+        woodworking projects.
       </p>
     </div>
 
@@ -436,87 +601,92 @@ footer {
       <div class="service-icon">🏡</div>
       <h3>Built-In Cabinetry</h3>
       <p>
-        Functional and attractive built-ins
-        that make the most of your space.
+        Functional custom storage and built-ins
+        designed for your home.
       </p>
     </div>
 
   </div>
+
 </section>
+
+<div class="wood-divider"></div>
 
 <!-- PORTFOLIO -->
 
-<section id="portfolio">
+<section class="portfolio" id="portfolio">
 
   <div class="section-heading">
+    <span>From the Workshop</span>
     <h2>Our Work</h2>
     <p>
-      A collection of woodworking and cabinetry
-      projects showcasing quality and craftsmanship.
+      A showcase of woodworking, cabinetry,
+      and craftsmanship.
     </p>
   </div>
 
-  <div class="portfolio-grid">
+  <div class="gallery">
 
-    <div class="portfolio-item">
-      <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea"
-           alt="Custom kitchen cabinetry">
-      <div class="portfolio-caption">
-        <h3>Custom Kitchens</h3>
-      </div>
+    <div class="project">
+      <img
+        src="images/eddies-workbench.webp"
+        alt="Eddie's handcrafted workbench">
+      <h3>Hand-Built Workbench</h3>
+      <p>Solid wood construction</p>
     </div>
 
-    <div class="portfolio-item">
-      <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d"
-           alt="Custom interior woodwork">
-      <div class="portfolio-caption">
-        <h3>Custom Woodwork</h3>
-      </div>
+    <div class="project">
+      <img
+        src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1000&q=85"
+        alt="Kitchen cabinetry inspiration">
+      <h3>Custom Kitchens</h3>
+      <p>Cabinetry inspiration</p>
     </div>
 
-    <div class="portfolio-item">
-      <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c"
-           alt="Modern cabinetry">
-      <div class="portfolio-caption">
-        <h3>Cabinet Design</h3>
-      </div>
-    </div>
-
-    <div class="portfolio-item">
-      <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0"
-           alt="Custom home interior">
-      <div class="portfolio-caption">
-        <h3>Interior Projects</h3>
-      </div>
-    </div>
-
-    <div class="portfolio-item">
-      <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3"
-           alt="Home cabinetry">
-      <div class="portfolio-caption">
-        <h3>Quality Craftsmanship</h3>
-      </div>
-    </div>
-
-    <div class="portfolio-item">
-      <img src="https://images.unsplash.com/photo-1600607687644-c7171b42498f"
-           alt="Custom home design">
-      <div class="portfolio-caption">
-        <h3>Custom Designs</h3>
-      </div>
+    <div class="project">
+      <img
+        src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=85"
+        alt="Warm wood interior">
+      <h3>Wood & Interior Details</h3>
+      <p>Woodworking inspiration</p>
     </div>
 
   </div>
+
+  <p class="gallery-note">
+    Replace inspiration photographs with Eddie's
+    actual completed projects as the portfolio grows.
+  </p>
+
+</section>
+
+<!-- STATEMENT -->
+
+<section class="statement">
+
+  <div class="eyebrow">Clark's Design</div>
+
+  <h2>Character in the Grain.<br>
+  Craftsmanship in Every Cut.</h2>
+
+  <p>
+    Thoughtful woodworking for people who
+    appreciate the look and feel of real wood.
+  </p>
+
 </section>
 
 <!-- CONTACT -->
 
 <section class="contact" id="contact">
 
-  <h2>Let's Build Something Beautiful.</h2>
+  <div class="eyebrow">Let's Get to Work</div>
+
+  <h2>Have a Project in Mind?</h2>
 
   <p>
-    Have a project in mind? Give Eddie a call.
+    Contact Eddie to discuss your custom
+    cabinetry or woodworking project.
   </p>
 
   <p>
@@ -526,36 +696,46 @@ footer {
   <p>Dacusville, South Carolina</p>
 
   <p>
-    Phone:
-    <a href="tel:8644365744">864-436-5744</a>
+    <a href="tel:8644365744">
+      864-436-5744
+    </a>
   </p>
 
   <a href="tel:8644365744" class="button">
-    Call Now
+    Call Eddie
   </a>
 
 </section>
 
 <footer>
-  <p>Clark's Design Woodworking & Cabinet Making</p>
+
+  <p><strong>CLARK'S DESIGN</strong></p>
+
+  <p>Woodworking & Cabinet Making</p>
+
   <p>Dacusville, SC | 864-436-5744</p>
+
   <p>© 2026 Clark's Design. All Rights Reserved.</p>
+
 </footer>
 
 <script>
+
 function toggleTheme() {
+
   const current =
     document.documentElement.getAttribute("data-theme");
 
   if (current === "dark") {
-    document.documentElement.setAttribute("data-theme", "light");
+    document.documentElement.removeAttribute("data-theme");
   } else {
     document.documentElement.setAttribute("data-theme", "dark");
   }
+
 }
 
-// Start in light mode
-document.documentElement.setAttribute("data-theme", "light");
+document.documentElement.removeAttribute("data-theme");
+
 </script>
 
 </body>
